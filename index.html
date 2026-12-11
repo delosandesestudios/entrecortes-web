@@ -83,7 +83,7 @@
       <div class="qf"><label for="q-city"><span class="qn">3</span>¿En qué ciudad?</label><select id="q-city"><option>San Cristóbal</option><option>Táriba</option><option>La Fría</option><option>San Antonio del Táchira</option><option>Rubio</option><option>Mérida</option><option>Cúcuta / frontera</option><option>Otra ciudad de Venezuela</option></select></div>
       <a class="btn" id="q-wa" href="https://wa.me/584147201370" target="_blank" rel="noopener noreferrer">Pedir cotización por WhatsApp</a>
     </div>
-    <p class="hint">Plato armable desde $20 por persona, mínimo 20 personas. Si no sabes qué pedir, Luis te ayuda a escoger. Ya tenemos eventos el 29 de noviembre y el 4, 5 y 19 de diciembre; si tu fecha está cerca, escríbenos primero.</p>
+    <p class="hint">Plato armable desde $20 por persona, mínimo 20 personas. Si no sabes qué pedir, Luis te ayuda a escoger. <span id="booking-hint">Escríbenos para confirmar disponibilidad.</span></p>
   </section>
 
   <section class="section" style="padding-top:30px">
@@ -301,6 +301,7 @@
   <a class="btn btn--sm" id="wa3" href="#">Cotizar</a>
 </div>
 
+<script src="agenda.js"></script>
 <script>
 var WHATSAPP = "584147201370";   // WhatsApp indicado por el cliente
 
@@ -832,7 +833,7 @@ document.getElementById('extras').addEventListener('click',onXrowClick);document
 function setGuests(v){var n=parseInt(v,10),min=MODES[state.mode].min;state.guests=Math.max(min,Math.min(4000,Number.isFinite(n)?n:min));document.getElementById('guests').value=state.guests;}
 document.getElementById('g-minus').addEventListener('click',function(){setGuests(state.guests-5);render();});document.getElementById('g-plus').addEventListener('click',function(){setGuests(state.guests+5);render();});
 document.getElementById('guests').addEventListener('change',function(e){setGuests(e.target.value);render();});
-document.getElementById('city').addEventListener('change',render);document.getElementById('date').addEventListener('change',render);
+document.getElementById('city').addEventListener('change',render);['input','change'].forEach(function(event){document.getElementById('date').addEventListener(event,render);});
 function total(){
  var lines=[],xlines=[],pending=[],minPending=[],food=0,extrasTotal=0,protG=0;
  var m=MODES[state.mode];
@@ -876,7 +877,8 @@ function render(){
  document.getElementById('sum-total').textContent=t.total?money(t.total):'—';
  document.getElementById('sum-per').innerHTML=t.pending.length?'No es el total final<br>Hay importes por confirmar':(t.total?'Según unidades y servicios<br>Confirmación final del chef':'Elige tu servicio o menú<br>para cotizar');
  document.getElementById('m-total').textContent=t.total?money(t.total):'$20 p/p';document.querySelector('.mbar .m-lab').textContent=t.total?(t.pending.length?'Subtotal conocido':'Estimado'):'Plato armable desde';
- var msg=['COTIZAR — EntreCortes','Fecha: '+fechaLarga(document.getElementById('date').value),'Ciudad: '+document.getElementById('city').value,'Servicio: '+m.name,m.label+': '+state.guests];
+ var date=document.getElementById('date');
+ var msg=['COTIZAR — EntreCortes','Fecha: '+fechaLarga(date.validity.valid?date.value:''),'Ciudad: '+document.getElementById('city').value,'Servicio: '+m.name,m.label+': '+state.guests];
  t.lines.concat(t.xlines).forEach(function(l){msg.push(l.name+': '+l.sub+' · '+(l.included?'incluido en el plato de $20':(l.val===null?'precio por confirmar':money(l.val))));});
  if(t.total)msg.push((t.pending.length?'Subtotal conocido (NO es el total final): ':'Estimado: ')+money(t.total));
  if(t.pending.length)msg.push('Falta cotizar: '+t.pending.join(', ')+'.');
@@ -1006,8 +1008,8 @@ renderMenu(); render();
  function el(i){return document.getElementById(i);}
  function fecha(v){if(!v)return 'por definir';var p=v.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;}
  function upd(){
-  var g=el('q-guests').value;
-  var m=['Hola chef, quiero cotizar un evento:','Invitados: '+(g||'por definir'),'Fecha: '+fecha(el('q-date').value),'Ciudad: '+el('q-city').value,'Quiero conocer menú, precio y disponibilidad.'];
+  var g=el('q-guests').value, date=el('q-date');
+  var m=['Hola chef, quiero cotizar un evento:','Invitados: '+(g||'por definir'),'Fecha: '+fecha(date.validity.valid?date.value:''),'Ciudad: '+el('q-city').value,'Quiero conocer menú, precio y disponibilidad.'];
   el('q-wa').href='https://wa.me/'+W+'?text='+encodeURIComponent(m.join('\n'));
  }
  ['q-guests','q-date','q-city'].forEach(function(i){var e=el(i);if(e){e.addEventListener('input',upd);e.addEventListener('change',upd);}});

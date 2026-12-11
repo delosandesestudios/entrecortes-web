@@ -52,8 +52,8 @@
 <main>
   <section class="section" id="agenda" style="padding-top:36px">
     <div class="sec-head"><h1>Eventos y agenda</h1><span class="note">Fin de año se llena rápido</span></div>
-    <p class="entry-note">Estas fechas ya tienen evento. Si tu día no aparece, escríbenos y te confirmamos si está libre.</p>
-    <ul class="agenda"><li><b>29 de noviembre</b><span>Reservada</span></li><li><b>4 de diciembre</b><span>Reservada</span></li><li><b>5 de diciembre</b><span>Reservada</span></li><li><b>19 de diciembre</b><span>Reservada</span></li></ul>
+    <p class="entry-note" id="agenda-note">Escríbenos para confirmar disponibilidad.</p>
+    <ul class="agenda" id="reserved-dates"></ul>
   </section>
   <section class="section" id="tipos" style="padding-top:30px">
     <div class="sec-head"><h2>Catering para eventos sociales y empresas</h2></div>
@@ -218,5 +218,6 @@ window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"],#wa,#wa2,#wa3,#q-wa,#t-wa');if(a)track('whatsapp_'+(a.id||'enlace'));});
 })();
 </script>
+<script src="agenda.js"></script>
 </body>
 </html>
