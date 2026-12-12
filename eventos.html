@@ -14,6 +14,24 @@
       page_location: window.location.origin + window.location.pathname,
       page_referrer: document.referrer ? new URL(document.referrer).origin : ''
     });
+    function trackWhatsApp(kind) {
+      measure('event', 'whatsapp_click');
+      if (kind) measure('event', 'whatsapp_click_' + kind);
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target?.closest?.('a[href]');
+      if (!link) return;
+      queueMicrotask(() => {
+        if (event.defaultPrevented || link.getAttribute('aria-disabled') === 'true') return;
+        const href = link.getAttribute('href');
+        if (!href) return;
+        const target = new URL(href, document.baseURI);
+        if (!['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(target.hostname)) return;
+        trackWhatsApp('');
+      });
+    });
+
   })();
 </script>
 
